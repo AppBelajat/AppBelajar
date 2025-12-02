@@ -1,0 +1,203 @@
+:root{
+  --bg:#f7fafc;
+  --card:#fff;
+  --muted:#6b7280;
+  --accent:#2563eb;
+  --accent-light:#3b82f6;
+  --success:#059669;
+  --danger:#dc2626;
+  --radius:12px;
+  --shadow:0 4px 12px rgba(0,0,0,0.06);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial;
+  background:var(--bg);
+  color:#111;
+  line-height:1.6;
+}
+
+/* HEADER */
+header{
+  background:var(--accent);
+  color:#fff;
+  padding:20px;
+  text-align:center;
+  font-size:1.2rem;
+  box-shadow:var(--shadow);
+}
+
+/* NAV */
+.nav{
+  display:flex;
+  flex-wrap:wrap;
+  background:#424242;
+  border-bottom:1px solid #e6edf8;
+  position:sticky;
+  top:0;
+  z-index:50;
+}
+.nav-btn{
+  flex:1 1 50%;
+  padding:14px;
+  border:0;
+  background:transparent;
+  color:#e2e2e2;
+  cursor:pointer;
+  font-weight:600;
+  transition:.25s;
+}
+.nav-btn:hover{background:#5d5d5d}
+.nav-btn.active{
+  background:var(--accent);
+  color:#fff;
+  box-shadow:inset 0 -3px 0 #1d4ed8;
+}
+
+/* MAIN CONTAINER */
+.container{
+  max-width:1000px;
+  margin:20px auto;
+  padding:0 14px;
+}
+
+/* PANELS */
+.panel{display:none;opacity:0;transform:translateY(12px);transition:.4s}
+.panel.active{display:block;opacity:1;transform:none}
+
+/* CARD */
+.card{
+  background:var(--card);
+  padding:16px;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  margin-bottom:16px;
+  animation:fadeIn .5s ease;
+}
+.muted{color:var(--muted)}
+
+/* VIDEO WRAPPER */
+.video-wrapper{
+  position:relative;
+  width:100%;
+  padding-bottom:56.25%;
+  background:#000;
+  overflow:hidden;
+  border-radius:var(--radius);
+}
+.video-wrapper iframe{
+  position:absolute;
+  top:0; left:0;
+  width:100%; height:100%;
+  border:0;
+}
+
+/* INFOGRAFIS */
+#infographic{
+  display:flex;
+  justify-content:center;
+  margin-top:10px;
+}
+#infographic svg{
+  max-width:100%;
+  height:auto;
+}
+
+/* EDITOR */
+textarea#editor{
+  width:100%;
+  min-height:200px;
+  padding:14px;
+  border-radius:var(--radius);
+  border:1px solid #d1d5db;
+  font-size:15px;
+}
+.actions{
+  margin-top:12px;
+  display:flex;
+  gap:10px;
+}
+ button{
+  background:var(--accent);
+  color:#fff;
+  padding:12px 18px;
+  border-radius:var(--radius);
+  border:0;
+  cursor:pointer;
+  font-weight:600;
+  transition:.25s;
+ }
+ button:hover{background:var(--accent-light)}
+ button.ghost{
+  background:transparent;
+  border:2px solid #cbd5e1;
+  color:#333;
+ }
+
+/* QUIZ */
+#quizArea .question{
+  margin-bottom:18px;
+  font-weight:600;
+}
+.drop-zone{
+  background:#eef6ff;
+  padding:14px;
+  border-radius:var(--radius);
+  border:2px dashed var(--accent);
+  min-height:150px;
+}
+.drag-item{
+  padding:10px;
+  background:#fff;
+  border-radius:var(--radius);
+  border:1px solid #e5e7eb;
+  margin-bottom:10px;
+  cursor:grab;
+  transition:.2s;
+}
+.drag-item.dragging{opacity:0.4;transform:scale(.98)}
+
+/* ===== Background Layer ===== */
+.bg-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 100%;
+  background-repeat: repeat-x;
+  background-size: cover;
+  z-index: -10;
+  animation: slideBg 40s linear infinite;
+}
+
+
+/* Parallax Background Animation */
+@keyframes slideBg {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ===== Karakter Ayam Berjalan ===== */
+.character {
+  position: fixed;
+  bottom: 20px;
+  left: -150px;
+  width: 120px;
+  z-index: 50;
+  animation: walkAcross 25s linear infinite;
+}
+
+.character img {
+  width: 120px;
+}
+
+/* Ayam berjalan dari kiri → kanan */
+@keyframes walkAcross {
+  from { transform: translateX(0); }
+  to   { transform: translateX(120vw); }
+}
+
+
+/* ANIMATIONS */
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}} 
